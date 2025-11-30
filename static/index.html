@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Stem Separator</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Stem Separator</h1>
+            <p>Upload your music and isolate vocals, drums, bass, and more.</p>
+        </header>
+
+        <main>
+            <div id="upload-area" class="upload-zone">
+                <div class="icon">📁</div>
+                <h2>Drag & Drop Audio File</h2>
+                <p>or click to browse</p>
+                <div class="options">
+                    <select id="model-select" class="model-select">
+                        <option value="htdemucs">Standard (4 Stems: Vocals, Drums, Bass, Other)</option>
+                        <option value="htdemucs_6s" selected>High Precision (6 Stems: + Guitar, Piano)</option>
+                    </select>
+                </div>
+            </div>
+            <input type="file" id="file-input" accept="audio/*" hidden>
+
+            <div id="progress-section" class="hidden">
+                <div class="loader"></div>
+                <p id="status-text">Uploading...</p>
+                <pre id="log-container"
+                    style="text-align: left; background: #000; padding: 10px; border-radius: 5px; margin-top: 10px; font-size: 0.8rem; color: #0f0; max-height: 150px; overflow-y: auto;"></pre>
+            </div>
+
+            <div id="results-section" class="hidden">
+                <h2>Separated Stems</h2>
+                <div id="stems-container" class="stems-grid">
+                    <!-- Stems will be injected here -->
+                </div>
+                <button id="reset-btn" class="btn secondary">Process Another File</button>
+            </div>
+        </main>
+    </div>
+    <script src="/static/script.js?v=3"></script>
+</body>
+
+</html>

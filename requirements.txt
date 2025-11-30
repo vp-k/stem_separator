@@ -1,0 +1,8 @@
+fastapi
+python-multipart
+uvicorn
+demucs
+torch
+torchaudio
+torchcodec
+soundfile

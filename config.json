@@ -1,0 +1,4 @@
+{
+    "retention_minutes": 30,
+    "cleanup_interval_seconds": 60
+}
